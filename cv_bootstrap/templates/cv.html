@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+    <!-- Left column -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body text-center">
+
+                {% if cv.photo %}
+                <img src="{{ url_for('static', filename=cv.photo) }}"
+                     class="img-fluid rounded-circle mb-3 shadow"
+                     style="max-width: 180px;">
+                {% endif %}
+
+                <h3 class="mb-3">{{ cv.name }}</h3>
+
+                <p><strong>Naslov:</strong><br>{{ cv.address }}</p>
+                <p><strong>Telefon:</strong> {{ cv.phone }}</p>
+                <p><strong>Email:</strong> {{ cv.email }}</p>
+                <p><strong>Datum rojstva:</strong> {{ cv.dob }}</p>
+
+                <hr>
+
+                <h5>Jeziki</h5>
+                <ul class="text-start">
+                    {% for lang, lvl in cv.skills.languages.items() %}
+                        <li>{{ lang }} – {{ lvl }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h5>Digitalne veščine</h5>
+                <ul class="text-start">
+                    {% for s in cv.skills.digital %}
+                        <li>{{ s }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="col-md-8">
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h4>Delovne izkušnje</h4>
+                <hr>
+                {% for job in cv.experiences %}
+                <div class="mb-4">
+                    <h5 class="mb-0">{{ job.title }}</h5>
+                    <small class="text-muted">{{ job.employer }} | {{ job.period }}</small>
+                    <ul class="mt-2">
+                        {% for duty in job.duties %}
+                            <li>{{ duty }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Izobrazba</h4>
+                <hr>
+                {% for ed in cv.education %}
+                    <p class="mb-3">
+                        <strong>{{ ed.degree }}</strong><br>
+                        <small class="text-muted">{{ ed.institution }} — {{ ed.period }}</small>
+                    </p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
